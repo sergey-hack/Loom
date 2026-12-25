@@ -27,11 +27,6 @@ private extension SwipeIcon {
 }
 
 extension Ink {
-    init?(_ color: LoomColor) {
-        guard let parts = color.components, parts.count == 4 else { return nil }
-        self.init(Double(parts[0]), Double(parts[1]), Double(parts[2]), Double(parts[3]))
-    }
-
     var text: String { "#" + String(UInt64(packed) + 0x1_0000_0000, radix: 16).dropFirst() }
 }
 

@@ -20,6 +20,15 @@ struct Ink: Hashable {
 
     init(rgba: UInt32) { self.init(rgb: rgba >> 8, Double(rgba & 0xff) / 255) }
 
+    init?(_ color: LoomColor) {
+        guard let parts = color.components else { return nil }
+        switch parts.count {
+        case 2: self.init(Double(parts[0]), Double(parts[0]), Double(parts[0]), Double(parts[1]))
+        case 4: self.init(Double(parts[0]), Double(parts[1]), Double(parts[2]), Double(parts[3]))
+        default: return nil
+        }
+    }
+
     static let clear = Ink(0, 0, 0, 0)
 
     var packed: UInt32 {
